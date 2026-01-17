@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Manajemen Nilai Mahasiswa</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    h1 { margin-bottom: 10px; }
+    input, button { margin: 5px 0; padding: 8px; width: 300px; }
+    button { cursor: pointer; }
+    .menu button { display: block; margin-bottom: 10px; }
+    .output { margin-top: 20px; white-space: pre-line; }
+  </style>
+</head>
+<body>
+  <h1>Manajemen Nilai Mahasiswa</h1>
+
+  <div class="menu">
+    <button onclick="tambahMahasiswa()">1. Tambah Mahasiswa</button>
+    <button onclick="hapusMahasiswa()">2. Hapus Mahasiswa</button>
+    <button onclick="tampilkanMahasiswa()">3. Tampilkan Semua Mahasiswa</button>
+    <button onclick="cariMahasiswa()">4. Cari Mahasiswa</button>
+    <button onclick="hitungJumlahMahasiswa()">5. Hitung Jumlah Mahasiswa</button>
+    <button onclick="tampilkanDiAtasRata()">6. IPK di Atas Rata-rata</button>
+  </div>
+
+  <div class="output" id="output"></div>
+
+  <script>
+    let mahasiswa = [];
+
+    function tambahMahasiswa() {
+      const npm = prompt("Masukkan NPM:");
+      const nama = prompt("Masukkan Nama:");
+      const ipk = parseFloat(prompt("Masukkan IPK:"));
+
+      if (!npm || !nama || isNaN(ipk)) {
+        tampilkanOutput("Input tidak valid.");
+        return;
+      }
+
+      mahasiswa.push({ npm, nama, ipk });
+      tampilkanOutput("Data mahasiswa berhasil ditambahkan.");
+    }
+
+    function hapusMahasiswa() {
+      const npm = prompt("Masukkan NPM yang akan dihapus:");
+      const index = mahasiswa.findIndex(m => m.npm === npm);
+
+      if (index !== -1) {
+        mahasiswa.splice(index, 1);
+        tampilkanOutput("Data mahasiswa berhasil dihapus.");
+      } else {
+        tampilkanOutput("NPM tidak ditemukan.");
+      }
+    }
+
+    function tampilkanMahasiswa() {
+      if (mahasiswa.length === 0) {
+        tampilkanOutput("Belum ada data mahasiswa.");
+        return;
+      }
+
+      let hasil = "Daftar Mahasiswa:\n";
+      mahasiswa.forEach(m => {
+        hasil += `NPM: ${m.npm}, Nama: ${m.nama}, IPK: ${m.ipk}\n`;
+      });
+      tampilkanOutput(hasil);
+    }
+
+    function cariMahasiswa() {
+      const npm = prompt("Masukkan NPM yang dicari:");
+      const mhs = mahasiswa.find(m => m.npm === npm);
+
+      if (mhs) {
+        tampilkanOutput(`Data ditemukan:\nNPM: ${mhs.npm}, Nama: ${mhs.nama}, IPK: ${mhs.ipk}`);
+      } else {
+        tampilkanOutput("NPM tidak ditemukan.");
+      }
+    }
+
+    function hitungJumlahMahasiswa() {
+      tampilkanOutput(`Jumlah mahasiswa: ${mahasiswa.length}`);
+    }
+
+    function tampilkanDiAtasRata() {
+      if (mahasiswa.length === 0) {
+        tampilkanOutput("Belum ada data mahasiswa.");
+        return;
+      }
+
+      const total = mahasiswa.reduce((sum, m) => sum + m.ipk, 0);
+      const rata = total / mahasiswa.length;
+
+      let hasil = `IPK rata-rata: ${rata.toFixed(2)}\nMahasiswa di atas rata-rata:\n`;
+      const atasRata = mahasiswa.filter(m => m.ipk > rata);
+
+      if (atasRata.length === 0) {
+        hasil += "Tidak ada.";
+      } else {
+        atasRata.forEach(m => {
+          hasil += `NPM: ${m.npm}, Nama: ${m.nama}, IPK: ${m.ipk}\n`;
+        });
+      }
+
+      tampilkanOutput(hasil);
+    }
+
+    function tampilkanOutput(teks) {
+      document.getElementById("output").textContent = teks;
+    }
+  </script>
+</body>
+</html>
